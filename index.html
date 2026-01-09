@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJS Editorial Flowchart - Custom Workflow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .flow-line-v {
+            width: 2px;
+            height: 40px;
+            background: #CBD5E1;
+            margin: 0 auto;
+        }
+
+        .decision-node {
+            position: relative;
+            background: white;
+            border: 2px solid #F59E0B;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.1);
+        }
+
+        .decision-node::before {
+            content: "DECISION POINT";
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #F59E0B;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 0.05em;
+        }
+
+        .arrow-down {
+            width: 0; 
+            height: 0; 
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid #CBD5E1;
+            margin: -2px auto 0;
+        }
+
+        .step-card {
+            transition: all 0.3s ease;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#2563EB',
+                            secondary: '#8B5CF6',
+                            warning: '#F59E0B',
+                            success: '#10B981',
+                            danger: '#EF4444',
+                            dark: '#0F172A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="text-slate-900">
+
+    <header class="bg-white border-b border-slate-200 py-12">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+                Journal <span class="text-brand-primary">Editorial Workflow</span>
+            </h1>
+            <p class="mt-4 text-lg text-slate-500 max-w-2xl mx-auto">
+                Revelation and Science journal (RAS)
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-16">
+
+        <!-- START -->
+        <div class="flex flex-col items-center">
+            <div class="bg-brand-dark text-white px-8 py-2 rounded-full text-sm font-bold shadow-lg">START</div>
+            <div class="flow-line-v"></div>
+            <div class="arrow-down"></div>
+        </div>
+
+        <!-- STAGE 1: SUBMISSION -->
+        <div class="step-card bg-white border-2 border-brand-primary rounded-2xl p-6 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-2 bg-brand-primary text-white text-[10px] font-bold rounded-bl-lg">AUTHOR</div>
+            <h3 class="text-lg font-bold text-brand-primary mb-3">1. Multi-Document Submission</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <ul class="text-xs space-y-2 text-slate-600">
+                    <li class="flex items-center"><span class="text-brand-primary mr-2">📄</span> Full Manuscript (with Name/Affiliation)</li>
+                    <li class="flex items-center"><span class="text-brand-primary mr-2">👤</span> Anonymous Manuscript (No ID details)</li>
+                </ul>
+                <ul class="text-xs space-y-2 text-slate-600">
+                    <li class="flex items-center"><span class="text-brand-primary mr-2">📏</span> Must follow Journal Template</li>
+                    <li class="flex items-center"><span class="text-brand-primary mr-2">🛡️</span> Turnitin Originality Report</li>
+                    <li class="flex items-center"><span class="text-brand-primary mr-2">🤝</span> List of Potential Reviewers</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="flow-line-v"></div>
+        <div class="arrow-down"></div>
+
+        <!-- STAGE 2: DESK REVIEW -->
+        <div class="decision-node text-center">
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Initial Screening (Desk Review)</h3>
+            <p class="text-sm text-slate-500 mb-4 italic">Conducted by Chief Editor</p>
+            
+            <div class="bg-slate-50 rounded-lg p-4 mb-4 text-left border border-slate-200">
+                <span class="text-[10px] font-bold text-slate-400 uppercase">Rejection Criteria:</span>
+                <ul class="text-xs text-slate-600 mt-1 space-y-1">
+                    <li>• High Similarity Index (Turnitin)</li>
+                    <li>• Does not meet Journal Scope</li>
+                    <li>• Template Non-compliance</li>
+                </ul>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-red-50 border border-red-200 p-2 rounded-lg">
+                    <span class="block text-brand-danger font-bold text-[10px]">REJECT</span>
+                </div>
+                <div class="bg-green-50 border border-green-200 p-2 rounded-lg">
+                    <span class="block text-brand-success font-bold text-[10px]">PROCEED</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-line-v"></div>
+        <div class="arrow-down"></div>
+
+        <!-- STAGE 3: PEER REVIEW MANAGEMENT -->
+        <div class="step-card bg-white border-2 border-brand-secondary rounded-2xl p-6 shadow-sm relative">
+            <div class="absolute top-0 right-0 p-2 bg-brand-secondary text-white text-[10px] font-bold rounded-bl-lg uppercase">Section Chief</div>
+            <h3 class="text-lg font-bold text-brand-secondary mb-2">2. Peer Review Management</h3>
+            <p class="text-sm text-slate-600 mb-4">Assigns registered reviewers in the system.</p>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-purple-50 p-3 rounded-xl border border-purple-100">
+                    <span class="block font-bold text-brand-secondary text-[10px] uppercase">Invitation</span>
+                    <p class="text-[11px] text-slate-600">1 Week to Accept/Decline</p>
+                </div>
+                <div class="bg-purple-50 p-3 rounded-xl border border-purple-100">
+                    <span class="block font-bold text-brand-secondary text-[10px] uppercase">Assessment</span>
+                    <p class="text-[11px] text-slate-600">2 Weeks to complete Review</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-line-v"></div>
+        <div class="arrow-down"></div>
+
+        <!-- STAGE 4: REVIEW OUTCOME (AFTER CORRECTION) -->
+        <div class="decision-node">
+            <div class="text-center mb-4">
+                <h3 class="text-lg font-bold text-slate-900 mb-1">Review Outcome</h3>
+                <p class="text-xs text-brand-primary font-bold">DECIDED AFTER AUTHOR CORRECTIONS</p>
+            </div>
+            
+            <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl mb-4 text-center">
+                <p class="text-xs text-slate-700">Section Editor evaluates revised manuscript against reviewer feedback.</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+                <div class="bg-slate-100 p-2 rounded-lg text-center opacity-50">
+                    <span class="block font-bold text-[10px]">Reject</span>
+                </div>
+                <div class="bg-amber-100 p-2 rounded-lg text-center">
+                    <span class="block font-bold text-[10px] text-amber-700">Resubmit</span>
+                </div>
+                <div class="bg-green-100 p-2 rounded-lg text-center border border-green-300">
+                    <span class="block font-bold text-[10px] text-green-700">Accept</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-line-v"></div>
+        <div class="arrow-down"></div>
+
+        <!-- STAGE 5: POST-ACCEPTANCE SEQUENCE -->
+        <div class="space-y-4">
+            <!-- Proofreading -->
+            <div class="bg-white border-2 border-slate-200 p-5 rounded-2xl shadow-sm flex items-center">
+                <div class="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-xl mr-4">👁️</div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-sm text-slate-900 uppercase tracking-tight">Stage 3: Proofreading</h4>
+                    <p class="text-xs text-slate-500">Author and Editor perform final quality check on content.</p>
+                </div>
+                <div class="text-[10px] font-bold bg-slate-200 px-2 py-1 rounded">AUTHOR / EDITOR</div>
+            </div>
+
+            <!-- Copyediting (Combined Role) -->
+            <div class="bg-white border-2 border-brand-secondary p-5 rounded-2xl shadow-sm flex items-center">
+                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center text-xl mr-4">✒️</div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-sm text-brand-secondary uppercase tracking-tight">Stage 4: Copyediting</h4>
+                    <p class="text-xs text-slate-500">Refinement of language, style, and formatting.</p>
+                </div>
+                <div class="text-[10px] font-bold bg-brand-secondary text-white px-2 py-1 rounded">EDITOR-IN-CHARGE</div>
+            </div>
+
+            <!-- Production -->
+            <div class="bg-white border-2 border-brand-dark p-5 rounded-2xl shadow-sm flex items-center">
+                <div class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center text-xl mr-4 text-white">🚀</div>
+                <div class="flex-1">
+                    <h4 class="font-bold text-sm text-brand-dark uppercase tracking-tight">Stage 5: Production</h4>
+                    <p class="text-xs text-slate-500">Final galley creation and scheduling for publication.</p>
+                </div>
+                <div class="text-[10px] font-bold bg-brand-dark text-white px-2 py-1 rounded uppercase">Journal Editor</div>
+            </div>
+        </div>
+
+        <!-- END -->
+        <div class="flex flex-col items-center mt-12">
+            <div class="flow-line-v"></div>
+            <div class="arrow-down"></div>
+            <div class="mt-4 bg-brand-dark text-white px-8 py-2 rounded-full text-sm font-bold shadow-lg">FINAL PUBLICATION</div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-12 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="flex justify-center space-x-6">
+                <div class="flex items-center text-xs text-slate-500">
+                    <span class="w-2 h-2 bg-brand-primary rounded-full mr-2"></span> Single Copyeditor/Editor Role
+                </div>
+                <div class="flex items-center text-xs text-slate-500">
+                    <span class="w-2 h-2 bg-brand-dark rounded-full mr-2"></span> Journal Editor Production
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
